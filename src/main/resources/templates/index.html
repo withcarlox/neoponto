@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Início - NeoPonto</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+
+</head>
+<body class="dashboard-layout">
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2>NeoPonto</h2>
+    </div>
+
+    <ul class="sidebar-nav">
+        <li><a th:href="@{/}">Início</a></li>
+        <li><a href="#">Meu Perfil</a></li>
+
+        <li sec:authorize="hasRole('USER')">
+            <a th:href="@{/my-journey}">Minha Jornada</a>
+        </li>
+
+        <li sec:authorize="hasRole('ADMIN')">
+            <a href="#">Relatórios</a>
+        </li>
+
+        <li sec:authorize="hasRole('ADMIN')">
+            <!-- [CORRIGIDO] Link para /employees -->
+            <a th:href="@{/employees}">Gestão de Funcionários</a>
+        </li>
+
+        <li><a href="#">Sobre</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+        <form th:action="@{/logout}" method="POST">
+            <button type="submit" class="logout-btn">Sair (Logout)</button>
+        </form>
+    </div>
+</nav>
+
+<!-- [CONTEÚDO PRINCIPAL] -->
+<main class="main-content">
+
+    <div class="ponto-container">
+
+        <div th:if="${success}" class="msg-success">
+            <p th:text="${success}" style="margin: 0;"></p>
+        </div>
+        <div th:if="${error}" class="msg-error">
+            <p th:text="${error}" style="margin: 0;"></p>
+        </div>
+
+        <div class="welcome-header">
+            <h1 th:text="'Olá, ' + ${userName}"></h1>
+        </div>
+
+        <div class="clock-container">
+            <div class="clock-time" id="clock-time">--:--:--</div>
+            <div class="clock-date" id="clock-date">Carregando...</div>
+        </div>
+
+        <div sec:authorize="hasRole('USER')">
+            <form th:action="@{/clock-in}" method="POST" class="ponto-form">
+
+                <input type="hidden" name="employeeId" th:value="${currentUserId}" />
+
+                <button type="submit" class="btn-ponto">Bater Ponto</button>
+            </form>
+        </div>
+
+    </div>
+
+</main>
+
+<script th:src="@{/js/clock.js}" defer></script>
+
+</body>
+</html>

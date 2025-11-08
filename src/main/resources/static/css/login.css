@@ -1,0 +1,147 @@
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    display: grid;
+    place-items: center;
+    min-height: 95vh;
+    background-color: #f4f7f6; /* Um cinza claro de fundo */
+    margin: 0;
+    padding: 0;
+}
+
+.login-wrapper {
+    width: 800px; /* Largura total do "card" */
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas de larguras iguais */
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    overflow: hidden; /* Para manter os cantos arredondados */
+}
+
+/* --- Coluna da Esquerda (Promoção) --- */
+.login-promo {
+    background-color: #00a79d; /* Cor verde-água da imagem */
+    padding: 40px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centraliza o conteúdo verticalmente */
+}
+
+.login-promo h1 {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 25px 0;
+    text-align: center;
+}
+
+.saiba-mais-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Coluna da Direita (Formulário) --- */
+.login-form-area {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-form-area h2 {
+    text-align: center;
+    font-size: 18px;
+    color: #333;
+    font-weight: 600;
+    margin: 0;
+}
+
+.login-form-area .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Mensagens de erro e logout (Thymeleaf) */
+.msg-erro {
+    padding: 10px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.msg-logout {
+    padding: 10px;
+    background-color: #d4edda;
+    color: #155724;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Formulário */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Removemos as labels e usamos placeholders */
+form label {
+    display: none;
+}
+
+/* Inputs estilizados */
+form input {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box; /* Garante que o padding não quebre a largura */
+}
+
+/* Container para o ícone de olho (opcional) */
+.password-wrapper {
+    position: relative;
+}
+.password-eye-icon {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    color: #aaa;
+    cursor: pointer;
+    /* Você precisaria de JS para fazer este ícone funcionar */
+}
+
+/* Botão Entrar */
+form button {
+    padding: 12px;
+    background-color: #00a79d; /* Mesma cor da promo */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #008a7e; /* Tom mais escuro */
+}
+
+/* Link "Esqueci minha senha" */
+.forgot-password {
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    text-decoration: none;
+    margin-top: 15px;
+}

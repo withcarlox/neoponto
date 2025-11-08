@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Jornada</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/my-journey.css}">
+</head>
+<body class="dashboard-layout">
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2>NeoPonto</h2>
+    </div>
+
+    <ul class="sidebar-nav">
+        <li><a th:href="@{/}">Início</a></li>
+        <li><a href="#">Meu Perfil</a></li>
+
+        <li sec:authorize="hasRole('USER')">
+            <a th:href="@{/my-journey}">Minha Jornada</a>
+        </li>
+
+        <li sec:authorize="hasRole('ADMIN')">
+            <a href="#">Relatórios</a>
+        </li>
+
+        <li sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/employees}">Gestão de Funcionários</a>
+        </li>
+
+        <li><a href="#">Sobre</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+        <form th:action="@{/logout}" method="POST">
+            <button type="submit" class="logout-btn">Sair (Logout)</button>
+        </form>
+    </div>
+</nav>
+
+<main class="main-content">
+    <div class="card-wrapper">
+
+        <div class="header">
+            <h1 th:text="'Minha Jornada - ' + ${userName}"></h1>
+        </div>
+
+        <div th:if="${journeyRecords.isEmpty()}" class="empty-state">
+            <p>Você ainda não possui nenhum registro de ponto.</p>
+        </div>
+
+        <table th:if="${!journeyRecords.isEmpty()}" class="data-table">
+            <thead>
+            <tr>
+                <th>Data</th>
+                <th>Entrada</th>
+                <th>Saída</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="record : ${journeyRecords}">
+
+                <td th:text="${#temporals.format(record.date, 'dd/MM/yyyy')}">01/01/2025</td>
+                <td th:text="${record.clockIn != null} ? ${#temporals.format(record.clockIn, 'HH:mm')} : '---'">09:00</td>
+                <td th:text="${record.clockOut != null} ? ${#temporals.format(record.clockOut, 'HH:mm')} : '---'">18:00</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</body>
+</html>

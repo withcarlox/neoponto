@@ -1,0 +1,185 @@
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    min-height: 100vh;
+}
+
+h1, h2 {
+    color: #333;
+    font-weight: 600;
+}
+
+a {
+    color: #00a79d;
+    text-decoration: none;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #00a79d;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100%;
+}
+.sidebar-header {
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 1px solid #00c2b6;
+}
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 24px;
+    color: white;
+}
+.sidebar-nav {
+    list-style: none;
+    padding: 20px 0;
+    margin: 0;
+    flex-grow: 1;
+}
+.sidebar-nav a,
+.sidebar-footer .logout-btn {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 15px 25px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.sidebar-nav a:hover,
+.sidebar-footer .logout-btn:hover {
+    background-color: #008a7e;
+}
+.sidebar-footer {
+    padding: 20px 0;
+    border-top: 1px solid #00c2b6;
+}
+.sidebar-footer form {
+    margin: 0;
+}
+.logout-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+/* --- Conteúdo Principal (Direita) --- */
+.main-content {
+    margin-left: 250px;
+    flex-grow: 1;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* --- Card de Formulário --- */
+.form-card-wrapper {
+    width: 500px;
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.form-card-wrapper h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.form-card-wrapper form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+    font-size: 14px;
+}
+
+/* [CORRIGIDO] Removido 'input[type="password"]' pois ele não existe no seu HTML */
+input[type="text"],
+input[type="email"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+    transition: border-color 0.3s ease;
+}
+
+/* [CORRIGIDO] Removido 'input[type="password"]:focus' */
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus {
+    border-color: #00a79d;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 167, 157, 0.1);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 10px 0;
+}
+
+/* --- Botões de Ação --- */
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background-color: #00a79d;
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #008a7e;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: #f0f0f0;
+    color: #555;
+}
+.btn-secondary:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-1px);
+}

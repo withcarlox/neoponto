@@ -1,0 +1,9 @@
+ALTER TABLE employee
+    ADD COLUMN role VARCHAR(50);
+
+UPDATE employee
+SET role = 'ROLE_USER'
+WHERE role IS NULL;
+
+ALTER TABLE employee
+    ALTER COLUMN role SET NOT NULL;

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Sistema de Ponto</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family:Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+
+</head>
+<body class="login-body"> <div class="login-wrapper">
+
+    <div class="login-promo">
+        <h1>neoponto</h1>
+    </div>
+
+    <div class="login-form-area">
+
+        <h2>Bem-vindo ao Neoponto</h2>
+        <p class="subtitle">O Sistema de Ponto Eletrônico Inteligente</p>
+
+        <div th:if="${param.error}" class="msg-erro">
+            Email ou senha inválidos.
+        </div>
+        <div th:if="${param.logout}" class="msg-logout">
+            Você foi desconectado com sucesso.
+        </div>
+
+        <form th:action="@{/login}" method="POST">
+            <div>
+                <label for="username">Email:</label>
+                <input type="email" id="username" name="username" placeholder="Email" required autofocus>
+            </div>
+
+            <div class="password-wrapper">
+                <label for="password">Senha:</label>
+                <input type="password" id="password" name="password" placeholder="Senha" required>
+                <span class="password-eye-icon">&#128065;</span>
+            </div>
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <a href="#" class="forgot-password">Esqueci Minha Senha</a>
+    </div>
+
+</div> </body>
+</html>
